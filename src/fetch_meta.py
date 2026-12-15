@@ -11,10 +11,9 @@ def normalize_pdb_id(raw_id: str) -> str:
 
 
 def main() -> None:
-    ids_path = Path("data/ids.txt")
     ids = [
         normalize_pdb_id(line)
-        for line in ids_path.read_text().splitlines()
+        for line in Path("data/ids.txt").read_text().splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
 
@@ -33,7 +32,6 @@ def main() -> None:
         })
 
     out_csv = Path("data/structures.csv")
-    out_csv.parent.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows).sort_values("release_date")
     df.to_csv(out_csv, index=False)
     print(df.to_string(index=False))
