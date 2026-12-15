@@ -1,0 +1,11 @@
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: CTSLCCKQCQETEITTKNEIFSLSLCGPMAAYVNPHGYVHETLTVYKASNLNLIGRPSTEHSWFPGYAWTVAQCKICASHIGWKFTATKKDMSPQKFWGLTRSALLPTI
+  - protein:
+      id: B
+      sequence: SFVCSVCGHRFTTKGNLKVHFHRH
+  - ligand:
+      id: C
+      ccd: EF2
