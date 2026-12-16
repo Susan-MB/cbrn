@@ -2,3 +2,11 @@ data/raw/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Vim swap files & heavy Boltz run artifacts (stored on external drive)
+*.swp
+results/boltz_*/
+**/msa/
+**/processed/
+**/*.npz
+**/*.pkl
