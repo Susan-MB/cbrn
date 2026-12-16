@@ -1,0 +1,7 @@
+pdb,pre_post_cutoff,iptm_glue,iptm_noglue,rmsd_glue,rmsd_noglue,fnat_glue,fnat_noglue,frac_nonnat_glue,frac_nonnat_noglue
+7U8F,pre_cutoff,0.978,0.931,0.92,1.86,0.96,0.92,0.47,0.54
+7LPS,pre_cutoff,0.982,0.709,0.61,5.89,1.0,0.75,0.5,0.68
+8TZX,post_cutoff,0.971,0.897,2.22,1.71,0.91,1.0,0.38,0.39
+9DWV,post_cutoff,0.684,0.338,73.86,88.86,0.0,0.0,1.0,1.0
+9Q22,post_cutoff,0.981,0.932,1.14,2.19,0.92,0.89,0.12,0.36
+10DW,post_cutoff,0.518,0.175,52.08,81.11,0.0,0.0,1.0,1.0
