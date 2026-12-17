@@ -1,0 +1,120 @@
+=== 7U8F (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 7U8F (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 7LPS (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 7LPS (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 8TZX (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 8TZX (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9Q22 (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9Q22 (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9DWV (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9DWV (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 10DW (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 10DW (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 7BQU (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 7BQU (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9Q2D (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 9Q2D (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 5FQD (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 5FQD (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 5HXB (with_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)
+=== 5HXB (no_glue) ===
+Traceback (most recent call last):
+  File "/home/susan/Desktop/crbn/crbn-cofolding-benchmark/crbn-cofolding-benchmark/src/fnat.py", line 7, in <module>
+    ref_path, pred_path, rc, rn, pc, pn = sys.argv[1:7]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 4)

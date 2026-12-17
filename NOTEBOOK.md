@@ -160,11 +160,13 @@ Obviously not too low. but the model could have just placed the chains in a shif
 
 with glue 
 
+Complex aligned 0.651 Å
 Aligned chain A Cα RMSD 0.68 Å
 Chain B Cα RMSD 0.55 Å
 
 without glue
 
+Complex aligned Cα RMSD 11.601 Å
 Aligned chain A Cα RMSD 0.75  Å
 Chain B Cα RMSD 0.99 Å
 
@@ -190,13 +192,15 @@ iptm 0.768
 average_LDDT 0.934
 
 # RMSD 9Q2D
-with glue
 
+
+with glue
+Complex aligned Cα RMSD 1.200 Å
 Aligned chain A Cα RMSD 1.857 Å
 Chain B Cα RMSD 1.139  Å
 
 without glue
-
+Complex aligned Cα RMSD 2.971 Å
 Aligned chain A Cα RMSD 1.992  Å
 Chain B Cα RMSD 1.363 Å
 
@@ -351,11 +355,13 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 11.533 Å
 Aligned chain A Cα RMSD 11.153 Å
 Chain B Cα RMSD 15.750 Å
 
 # without glue
 
+omplex aligned Cα RMSD 11.571 Å
 Aligned chain A Cα RMSD 11.188 Å
 Chain B Cα RMSD 15.823 Å
 
@@ -410,10 +416,13 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 17.662 Å
 Aligned chain A Cα RMSD 1.246 Å
 Chain B Cα RMSD 0.749 Å
+
 without glue
 
+Complex aligned Cα RMSD 17.679 Å
 Aligned chain A Cα RMSD 1.440 Å
 Chain B Cα RMSD 5.261 Å
 
@@ -454,11 +463,13 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 3.516 Å
 Aligned chain A Cα RMSD 3.607 Å
 Chain B Cα RMSD 2.098 Å
 
 #without glue
 
+Complex aligned Cα RMSD 3.066 Å
 Aligned chain A Cα RMSD 3.159 Å
 Chain B Cα RMSD 1.490 Å
 
@@ -499,10 +510,13 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 23.284 Å
 Aligned chain A Cα RMSD 19.003 Å
 Chain B Cα RMSD 47.184 Å
+
 without glue
 
+Complex aligned Cα RMSD 23.292 Å
 Aligned chain A Cα RMSD 25.325 Å
 Chain B Cα RMSD 53.502 Å
 
@@ -537,10 +551,13 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 16.983 Å
 Aligned chain A Cα RMSD 1.172 Å
 Chain B Cα RMSD 1.086 Å
+
 without glue
 
+Complex aligned Cα RMSD 16.973 Å
 Aligned chain A Cα RMSD 1.262 Å
 Chain B Cα RMSD 2.115 Å
 
@@ -573,12 +590,56 @@ complex_iplddt —
 
 #with glue
 
+Complex aligned Cα RMSD 29.119 Å
 Aligned chain A Cα RMSD 24.279 Å
 Chain B Cα RMSD 26.807 Å
+
 without glue
 
+Complex aligned Cα RMSD 28.970 Å
 Aligned chain A Cα RMSD 36.560 Å
 Chain B Cα RMSD 23.753 Å
+
+#9Q2D
+
+Chain A: 26 AA residues | ligands: ['ZN']
+Chain B: 368 AA residues | ligands: ['ZN', '85C']
+Chain C: 806 AA residues | ligands: []
+
+I chose CRBN_CHAIN= B, SUB_CHAIN = A, GLUE = 85C
+
+SMILES : Cc1ccc(NC(=O)NCc2ccc3c(c2)CN(C2CCC(=O)NC2=O)C3=O)cc1Cl
+
+# 9Q2D
+
+with glue
+
+Confidence score 0.926
+ptm 0.935
+iptm 0.930
+ligand_iptm —
+protein_iptm —
+complex_plddt 0.925
+complex_iplddt —
+affinity_probability 0.927
+predicted_pIC50 7.062
+predicted_IC50 86.7 nM
+posebusters_valid Yes
+
+#without glue
+
+Confidence score 0.903
+ptm 0.915
+iptm 0.902
+ligand_iptm —
+protein_iptm —
+complex_plddt 0.903
+complex_iplddt —
+
+9Q2D
+
+   with_glue: Complex aligned Cα RMSD 1.200 Å | Aligned chain A Cα RMSD 1.857 Å | Chain B Cα RMSD 1.139 Å
+   no_glue: Complex aligned Cα RMSD 2.971 Å | Aligned chain A Cα RMSD 1.992 Å | Chain B Cα RMSD 1.363 Å
 
 
 SO this RMSD calculation aligned the entire protein complex at once. CRBN has two domains - Lon and Thalidomide binding domain - capable of a little bit of rotation - might be skewing superposition.
@@ -597,6 +658,9 @@ Going to try aligning just the CRBN binding poscket to see whether neosubstrate 
 9Q22 2025-10-01
 9Q2D 2025-10-01
 10DW 2026-08-12
+
+
+
 
 
 7U8F
@@ -629,8 +693,47 @@ Going to try aligning just the CRBN binding poscket to see whether neosubstrate 
    with_glue: pocket 49 CA, 0.53 Å | neosubstrate 52.08 Å (264 res) | ligand centroid 5.26 Å
    no_glue: pocket 49 CA, 0.60 Å | neosubstrate 81.11 Å (263 res)
 
+# 5FQD
 
-## with_glue still misses out on 9DWV and 10DW
+pocket fit:
+   with_glue: pocket 48 CA, 0.21 Å | neosubstrate 5.13 Å (294 res) | ligand centroid 0.38 Å
+   no_glue: pocket 48 CA, 0.30 Å | neosubstrate 68.81 Å (294 res)
+
+#fnat and frac_nonnative
+
+5FQD with_glue | mappable=28/28   | pred=41  | fnat=0.96 | frac_nonnative=0.34
+5FQD no_glue   | mappable=28/28   | pred=97  | fnat=0.00 | frac_nonnative=1.00
+
+# 5HXB
+
+pocket fit:
+   with_glue: pocket 55 CA, 0.42 Å | neosubstrate 2.66 Å (195 res) | ligand centroid 0.18 Å
+   no_glue: pocket 55 CA, 0.82 Å | neosubstrate 81.13 Å (195 res)
+
+#fnat and frac_nonnative
+
+5HXB with_glue | mappable=27/27   | pred=50  | fnat=0.93 | frac_nonnative=0.50
+5HXB no_glue   | mappable=27/27   | pred=55  | fnat=0.00 | frac_nonnative=1.00
+
+# 7BQU
+
+pocket fit:
+   with_glue: pocket 41 CA, 0.59 Å | neosubstrate 0.78 Å (24 res) | ligand centroid 0.08 Å
+   no_glue: pocket 41 CA, 0.64 Å | neosubstrate 0.99 Å (24 res)
+
+7BQU with_glue | mappable=21/21 | pred=25 | fnat=1.00 | frac_nonnative=0.16
+7BQU no_glue   | mappable=21/21 | pred=29 | fnat=1.00 | frac_nonnative=0.28
+#9Q2D
+
+pocket fit:
+   with_glue: pocket 62 CA, 0.64 Å | neosubstrate 1.88 Å (26 res) | ligand centroid 1.04 Å
+   no_glue: pocket 62 CA, 0.72 Å | neosubstrate 10.95 Å (26 res)
+#fnat and frac_nonnative
+
+9Q2D with_glue | mappable=25/25   | pred=39  | fnat=1.00 | frac_nonnative=0.36
+9Q2D no_glue   | mappable=25/25   | pred=42  | fnat=0.08 | frac_nonnative=0.95
+
+with_glue still misses out on 9DWV and 10DW
 inspecting that further with contact counts before deeming it a failure
 
 === 9DWV reference (B vs C) ===
@@ -691,6 +794,8 @@ Obvious limitations - one seed, iPTM relation not tested statistically.
 9Q22 no_glue   | mappable=38/38   | pred=53  | fnat=0.89 | frac_nonnative=0.36
 10DW with_glue | mappable=48/48   | pred=30  | fnat=0.00 | frac_nonnative=1.00
 10DW no_glue   | mappable=48/48   | pred=68  | fnat=0.00 | frac_nonnative=1.00
+7BQU with_glue | mappable=21/21   | pred=25  | fnat=1.00 | frac_nonnative=0.16
+7BQU no_glue   | mappable=21/21   | pred=29  | fnat=1.00 | frac_nonnative=0.28
 
 **all the targets have all the native residue pairs mapped cleanly
 high native recovery - 7U8F, 7LPS, 8TZX 9Q22
@@ -701,6 +806,155 @@ non-native even on low RMSD could be because og the side chain rotamers or extra
 On 9DWV ad 10DW both give fnat =0.0 and frac_nonnative = 1.00 in with glue and hwithout
 
 I can conclude that both 9DWV and 10Dw are wrong interface predictions.
+
+##Analysis
+
+predicted Template Modelling (pTM)
+interface predicted Template Modelling (iPTM) score
+__________________________________________________
+
+All the complexes with glue have a higher pTM  and iPTM	compared to without glue. 
+
+Higher PTM  indicates that the model predicts a more confide overall global fold for the predicted chains.
+
+Higher iPTM indicates a higher predicted confidence in the relative oritentation oif the chains/ligands.
+
+
+Complex RMSD
+____________
+
+(with vs. without glue)
+
+5FQD (1.626 vs. 22.988 Å), 5HXB (1.654 vs. 31.256 Å), and 7BQU (0.651 vs. 11.601 Å) are locked into near-native geometry with glue and drift sharply when the glue is removed.
+
+9Q2D (1.200 vs. 2.971 Å) and 8TZX (3.516 vs. 3.066 Å) stay under 4 Å in both conditions; 8TZX shows the largest improvement without glue (−0.450 Å), while 9Q22 (16.983 vs. 16.973 Å) and 10DW (29.119 vs. 28.970 Å) are marginally lower without glue
+
+7U8F (11.533 vs. 11.571 Å), 9Q22 (16.983 vs. 16.973 Å), and 7LPS (17.662 vs. 17.679 Å) look poor under whole-complex superposition, even though they pass by pocket-fit neosubstrate RMSD (0.61–1.14 Å) and fnat (0.92–1.00).
+
+9DWV (23.284 vs. 23.292 Å) and 10DW (29.119 vs. 28.970 Å) are the two true failures (fnat = 0.00).
+
+Native contacts (fnat)
+______________________
+
+In 5FQD, 5HXB,9Q2D : removing LVY completely abolishes the native contacts completely as the value goes from almost full recovery to no native contact recovery.
+
+However, the fnat remains close to the same with and without the glue in  7BQU, 7LPS, 7U8F, 8TZX, 9Q22.
+
+The two target 9DWV, 10DW model predictions of the model give zero native contact recovery in both conditions. 
+
+All the 5 pre cutoff complexes pass with WG fnat between 0.91 and 1.00 whereas the 5 post cut offs split with complete failures (9DWV and 10DW at 0.00)
+
+Non nativ contacts (frac_nonnative)
+____________________________________
+
+5FQD: 28 native contacts
+With glue: 41 total predicted (14 non-native) 
+Without glue: 97 total predicted (97 non-native)
+
+5HXB: 27 native contacts 
+With glue: 50 total predicted (25 non-native) 
+Without glue: 55 total predicted (55 non-native)
+
+7BQU: 21 native contacts 
+With glue: 25 total predicted (4 non-native) 
+Without glue: 29 total predicted (8 non-native)
+
+7LPS: 20 native contacts 
+With glue: 40 total predicted (20 non-native) 
+Without glue: 47 total predicted (32 non-native)
+
+7U8F: 24 native contacts 
+With glue: 43 total predicted (20 non-native) 
+Without glue: 48 total predicted (26 non-native)
+
+8TZX: 22 native contacts 
+With glue: 32 total predicted (12 non-native) 
+Without glue: 36 total predicted (14 non-native)
+
+9DWV: 15 native contacts 
+With glue: 32 total predicted (32 non-native) 
+Without glue: 59 total predicted (59 non-native)
+
+9Q22: 38 native contacts 
+With glue: 40 total predicted (5 non-native)  
+Without glue: 53 total predicted (19 non-native)
+
+9Q2D: 25 native contacts
+With glue: 39 total predicted (14 non-native) 
+Without glue: 42 total predicted (40 non-native)
+
+10DW: 48 native contacts 
+With glue: 30 total predicted (30 non-native) 
+Without glue: 68 total predicted (68 non-native)
+
+
+Pocket RMSD
+_______________
+
+For 5FQD, pocket RMSD is nearly identical in both the conditions ( Δ = +0.09 Å).
+
+5HXB -  It shows the largest RMSD pocket shift after glue removal among all the targets (Δ = +0.40 Å). 
+
+7BQU - It shows nearly consistent Pocket RMSD across both conditions (Δ = +0.05 Å).
+
+7LPS - It has nearly similar RMSD in botht the conditions (Δ = +0.14 Å)
+
+7U8F - In both conditions pocket RMSD is nearly 0.00 Å.
+
+8TZX - It has the highest pocket RMSD but it is nearly identical with out without the glue U3I (Δ = - 0.01Å)
+
+For the post cut off targets
+
+9DWV - The Pocket RMSD is nearly similar in both the cases (Δ = -0.08Å).
+
+9Q22 - The models predicted with a difference of 10Å higher in without the glue (Δ = -0.08Å).
+
+10DW - the CRBN pockets looks well modelled with a difference of only 0.07
+
+Pocket-Fit Neosubstrate and ligand
+___________________________________
+
+5FQD -  the RMSD rises considerably without glue. with the WG ligad centroid at 0.38 Å and fnat jumping from 0.0 to 0.96 with glue. LVY is clearly essential to lock the CK1α domain into a native contact interface
+
+5HXB - The RMSD does rise when the glue is removed with ligand centroid at 0.18 Å and fnat rising from 0.0 to 0.93 with glue. 85C sits tightly in the pocket and places the folded GSTP1 near natively, whereas no glue looses contacts completely.
+
+7BQU - It shows a very similar RMSD with and without the glue with the ligand centroid at 0.08 Å ad the fnat at 1 in both. In both the
+conditions, the short ZNF motif are placed accurately around the pocket 
+
+7U8F -  without glue has a higher than 0.94 Å than no glue with ligand centroid at 0.67 Å and the high fnat in both proves that the whole complex is a global alignment artifact than a wrong docking
+
+8TZX - shows a slightly lower pocket fit neosubstrate RMSD and higher fnat for without glue than with glue, with glue ligand centroid at 1.17 Å.
+
+For the post cut off targets
+
+9DWV - it showed a difference of  15 Å, higher in without glue, with the ligand centroid at 2.45 Å an a fnat of 0 in both. The pocket conformation is unexplained and the interface is non-native.
+
+9Q22 - The without glue run showed a higher RMSD by 9.7 Å, with the with glue ligand centroid at 1.04 Å. 
+
+10DW - here is a clear difference of 29.03Å, with the glue, ligand centroid at 5.26 Å. Because the pocket RMSD is low,the failure is because of glue interface misplacement an a large folded substrate packing rather than because of the pocket.
+
+Preliminary reason as to what went wrong for the models prediction for both the failed proteins-
+
+9DWV-
+
+Distorted Pocket - A pocket RMSD of 5.85  Å with glue and 5.77 without glue.
+
+PPIL4 RPM neo substrate is off by 73.86  Å with glue and 88.86  Å with glue, with whole complex RMSD at 23.284 Å and 23.292 Å.
+
+No native contacts recovered.
+
+10DW - 
+
+Here the pocket is modelled accurately which confirms that the tri-Trp pocket geometry itself is not broken but still the ligand centroid is off by 5.26 Å, largest ligand offset in the benchmark.
+
+KAT2A sits 52.08 Å away from its native pose after pocket alignment, with a whole complex of 29.119  Å and WG iPTM of 0.518 Å.
+
+Out of the 48 native contact pairs, 0 are recovered and all 30 predicted with glue are non native pairs. The model failed to position the glue and orient the bulky folded domain into a native ternary complex.
+
+#Failure Model Analysis
+
+BUT Why exactly did 9DWV and 10DW fail? what was wrong with the predicted structure?  further interface analysis and coonservative residue study
+
 
 
 

@@ -1,0 +1,25 @@
+=== 7BQU with_glue ===
+native contacts (mappable): 21 of 21
+predicted contacts:         25
+fnat (native recovered):    1.00
+fraction non-native:        0.16
+=== 7BQU no_glue ===
+native contacts (mappable): 21 of 21
+predicted contacts:         29
+fnat (native recovered):    1.00
+fraction non-native:        0.28
+=== 5FQD with_glue ===
+native contacts (mappable): 28 of 28
+predicted contacts:         41
+fnat (native recovered):    0.96
+fraction non-native:        0.34
+=== 5FQD no_glue ===
+native contacts (mappable): 28 of 28
+predicted contacts:         97
+fnat (native recovered):    0.00
+fraction non-native:        1.00
+=== 5HXB with_glue ===
+native contacts (mappable): 27 of 27
+predicted contacts:         50
+fnat (native recovered):    0.93
+fraction non-native:        0.50
