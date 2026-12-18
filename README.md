@@ -1,22 +1,26 @@
-# How sensitive are Boltz co-folding predictions of CRBN–neosubstrate complexes to the glue?
+# How sensitive are Boltz co-folding predictions of CRBN-neosubstrate complexes to the glue?
 
 ## Summary
 
-I modeled CRBN–neosubstrate complexes with Boltz-2, with and without the molecular glue. I compared the confidence metrics between the two conditions and then analysed whether Boltz could still predict the complexes accurately without the glue. Before deeming a prediction a failure, I examined the discrepancies in detail (RMSD, interface contacts, and non-native contacts).
+I modeled CRBN–neosubstrate complexes with Boltz-2, with and without the molecular glue. I compared the confidence metrics between the two conditions and then analysed whether Boltz could still predict the complexes accurately without the glue. Before deeming a prediction a failure, I examined the discrepancies in detail (RMSD, native contacts, and non-native contacts).
 
 ## Background
 
-Molecular glue degraders (MGDs) are small molecules that bind Cereblon (CRBN) and recruit another protein (such as a zinc finger), called a neosubstrate. The neosubstrate is then ubiquitinated and degraded.
+Molecular glue degraders (MGDs) are small molecules that bind Cereblon (CRBN) and recruit another protein (such as a zinc finger), called a neosubstrate. The neosubstrate is then ubiquitinated and degraded [6,7]. 
 
-The CRBN substrate receptor is composed of three domains: an N-terminal LON domain, a C-terminal CULT domain, and a central helical bundle.
+The CRBN substrate receptor is composed of three domains: an N-terminal LON domain, a C-terminal CULT domain, and a central helical bundle [5].
 
-Most MGD-dependent CRBN neosubstrates carry a structural motif that CRBN recognises: a β-hairpin turn containing a glycine (the G-loop).
+Most MGD-dependent CRBN neosubstrates carry a structural motif that CRBN recognises: a β-hairpin turn containing a glycine (the G-loop) [6,7,8].
 
-Molecular glue complexes are hard to predict for two reasons. First, standard models usually depend on multiple sequence alignments (MSAs) to detect co-evolutionary coupling, but the synthetic, glue-induced surfaces have none. Second, high-affinity natural complexes usually have large, deeply complementary interfaces with interlocking hydrophobic cores, whereas glue-mediated interfaces are small, flat, and polar. In addition, structure prediction usually aims for one static structure per complex, so it may fail to distinguish a non-productive binding mode from a degradation-competent one.
+Molecular glue complexes are hard to predict for two reasons. First, standard models usually depend on multiple sequence alignments (MSAs) to detect co-evolutionary coupling, but the synthetic, glue-induced surfaces have none  [1]. Second, high-affinity natural complexes usually have large, deeply complementary interfaces with interlocking hydrophobic cores, whereas glue-mediated interfaces are small, flat, and polar. In addition, structure prediction usually aims for one static structure per complex, so it may fail to distinguish a non-productive binding mode from a degradation-competent one.
 
-Boltz-2 is used to model ligand-mediated complexes. On benchmarks it is reported to run faster than AlphaFold3 and to give slightly better RMSD.
+Boltz-2 is used to model ligand-mediated complexes. On benchmarks it is reported to run faster than AlphaFold3 and to give slightly better RMSD [1,3].
 
-This project is a small, reproducible check on CRBN glue complexes. It adds a no-ligand control and a failure-mode analysis, using SMILES as the ligand input.
+This project is a small, reproducible check on CRBN glue complexes. It adds a no-ligand control and a failure-mode analysis, using SMILES as the ligand input. Larger benchmarks of AlphaFold 3 and Boltz on PROTAC and glue ternary complexes already exist [1,2]; the sets, metrics, ligand inputs and sampling differ from mine, so the results are not directly comparable.
+
+## Hypothesis 14-12-2026
+
+Removal of the glue would cause the ipTM to drop and the RMSD to rise sharply. If the interface still forms without the glue, that could mean the model has memorised the PDB complexes, or that it relies on an MSA signal or a generic prior. This experiment cannot tell these explanations apart.
 
 ## Questions
 
@@ -30,20 +34,22 @@ A prediction is labeled a failure based on the following criteria:
 3. Contact analysis shows too few native contacts between CRBN and the neosubstrate
 4. A high fraction of non-native contacts
 
+These criteria were applied qualitatively, with no thresholds set in advance. In practice, the two predictions I labeled failures (9DWV and 10DW) had no native contacts recovered (fnat = 0.00) and a neosubstrate more than 50 Å from its native position after pocket fit, in both conditions.
+
 ## Data
 
 | PDB | Release Date | Cutoff (2023-06-01) | Neosubstrate / Domain (Res) | Glue (CCD) | Chosen CRBN / Sub Chain | Ligand Input |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| **5FQD** | 2016-02-24 | Pre-cutoff | Folded CK1α (294) | LVY | B / C | `Nc1cccc2c1CN(C2=O)C1CCC(=O)NC1=O` |
-| **5HXB** | 2016-06-29 | Pre-cutoff | Folded GSPT1 (195) | 85C | Z / X | `CC1=C(Cl)C=C(NC(=O)NCC2=CC3=C(C=C2)C(=O)N(C3)C4CCC(=O)NC4=O)C=C1` |
-| **7BQU** | 2020-08-26 | Pre-cutoff | Zinc finger (24) | EF2 | A / B | `ccd: EF2` |
-| **7LPS** | 2021-06-02 | Pre-cutoff | Helios / IKZF2 ZF2 (29) | RN9 | B / C | `Cc1ccc(NC(=O)CCc2cccc(NC3=CC(=O)N([C@H]4CCC(=O)NC4=O)C3=O)c2)cc1Cl` |
-| **7U8F** | 2023-03-08 | Pre-cutoff | IKZF2 ZF2 (28) | LWK | A / C | `O=C1CC[C@H](N2Cc3cc(ccc3C2=O)C4CCN(CC4)Cc5ccccc5)C(=O)N1` |
-| **8TZX** | 2024-07-10 | Post-cutoff | WIZ ZF7 (26) | U3I | A / C | `CCN1CCCC[C@@H]1[C@@H](C)OC1=CC=C2C(=O)N(C3CCC(=O)NC3=O)CC2=C1` |
-| **9DWV** | 2025-08-06 | Post-cutoff | PPIL4 RRM (74) | A1BC8 | B / C | `COc1cscc1c2cn(nn2)[C@H]3CCC(=O)NC3=O` |
-| **9Q22** | 2025-10-01 | Post-cutoff | Helios ZF2 (28) | A1CNP | B / C | `c1ccc(cc1)CN2CCC(CC2)(c3ccc4c(c3)CN(C4=O)C5CCC(=O)NC5=O)` |
-| **9Q2D** | 2025-10-01 | Post-cutoff | Zinc finger (26) | 85C | B / A | `Cc1ccc(NC(=O)NCc2ccc3c(c2)CN(C2CCC(=O)NC2=O)C3=O)cc1Cl` |
-| **10DW** | 2026-08-12 | Post-cutoff | KAT2A (264) | A1C5C | C / A | `CC(C)(C)N1CCN(C1=O)c2cc3c(c(n2)Nc4cccc5c4CN(C5=O)C6CCC(=O)NC6=O)ncn3C7CCCCO7` |
+| **5FQD** | 2016-02-24 | Pre-cutoff | Folded CK1α (294) | LVY | B / C | Nc1cccc2c1CN(C2=O)C1CCC(=O)NC1=O |
+| **5HXB** | 2016-06-29 | Pre-cutoff | Folded GSPT1 (195) | 85C | Z / X | CC1=C(Cl)C=C(NC(=O)NCC2=CC3=C(C=C2)C(=O)N(C3)C4CCC(=O)NC4=O)C=C1 |
+| **7BQU** | 2020-08-26 | Pre-cutoff | Zinc finger (24) | EF2 | A / B | ccd: EF2 |
+| **7LPS** | 2021-06-02 | Pre-cutoff | Helios / IKZF2 ZF2 (29) | RN9 | B / C | Cc1ccc(NC(=O)CCc2cccc(NC3=CC(=O)N([C@H]4CCC(=O)NC4=O)C3=O)c2)cc1Cl |
+| **7U8F** | 2023-03-08 | Pre-cutoff | IKZF2 ZF2 (28) | LWK | A / C | O=C1CC[C@H](N2Cc3cc(ccc3C2=O)C4CCN(CC4)Cc5ccccc5)C(=O)N1 |
+| **8TZX** | 2024-07-10 | Post-cutoff | WIZ ZF7 (26) | U3I | A / C | CCN1CCCC[C@@H]1[C@@H](C)OC1=CC=C2C(=O)N(C3CCC(=O)NC3=O)CC2=C1 |
+| **9DWV** | 2025-08-06 | Post-cutoff | PPIL4 RRM (74) | A1BC8 | B / C | COc1cscc1c2cn(nn2)[C@H]3CCC(=O)NC3=O |
+| **9Q22** | 2025-10-01 | Post-cutoff | Helios ZF2 (28) | A1CNP | B / C | c1ccc(cc1)CN2CCC(CC2)(c3ccc4c(c3)CN(C4=O)C5CCC(=O)NC5=O)|
+| **9Q2D** | 2025-10-01 | Post-cutoff | Zinc finger (26) | 85C | B / A | Cc1ccc(NC(=O)NCc2ccc3c(c2)CN(C2CCC(=O)NC2=O)C3=O)cc1Cl |
+| **10DW** | 2026-08-12 | Post-cutoff | KAT2A (264) | A1C5C | C / A | CC(C)(C)N1CCN(C1=O)c2cc3c(c(n2)Nc4cccc5c4CN(C5=O)C6CCC(=O)NC6=O)ncn3C7CCCCO7 |
 
 Entries were chosen as CRBN molecular-glue ternary complexes containing CRBN, a neosubstrate partner, and a small-molecule glue ligand.
 
@@ -51,16 +57,18 @@ For each entry, I picked the CRBN chain that carries the glue ligand and its pai
 
 The large chains of about 775–1080 residues, which correspond to DDB1 in these assemblies (for example A/D/G/J in 7LPS or B in 10DW), were left out of the co-folding inputs.
 
+The neosubstrates are not all of the same type. 7LPS, 7U8F and 9Q22 carry the same Helios ZF2 sequence, and 9Q2D carries Ikaros ZF2, which differs from it at one position in the region I compared. 9DWV (PPIL4) is a non-zinc-finger neosubstrate [15], and 10DW (KAT2A) is reported to be recruited independently of a G-loop degron [17].
+
 ## Methods
 
 **Hardware and software.** Boltz-2 (v2.2.1) predictions were run via Rowan. Analysis was done locally on a Lenovo ThinkPad E14 Gen 7 (AMD Ryzen 7 250 with Radeon 780M Graphics, 12 GiB RAM, CPU only).
 
 **Boltz-2 settings.** MSA server: yes.
 
-**Paired conditions.** Each target was run under two conditions, using identical protein sequences and chain layout (`version: 1` YAML inputs):
+**Paired conditions.** Each target was run under two conditions, using identical protein sequences and chain layout (version: 1 YAML inputs):
 
-1. `with_glue`: the selected CRBN chain, the paired neosubstrate chain, and the small-molecule glue ligand.
-2. `no_glue`: the exact same CRBN and neosubstrate chains, with the glue ligand omitted.
+1. with_glue: the selected CRBN chain, the paired neosubstrate chain, and the small-molecule glue ligand.
+2. no_glue: the exact same CRBN and neosubstrate chains, with the glue ligand omitted.
 
 ## Evaluation metrics
 
@@ -68,9 +76,9 @@ The large chains of about 775–1080 residues, which correspond to DDB1 in these
 - Pocket-anchored superposition (10 Å CRBN pocket)
 - Neosubstrate Cα RMSD after pocket fit
 - Ligand centroid distance
-- Contact count, `fnat`, and fraction non-native (4.5 Å cutoff)
+- Contact count, fnat, and fraction non-native (4.5 Å cutoff)
 
-**Training cutoff.** The cutoff date is 2023-06-01. Targets are split into pre-cutoff (on or before 2023-06-01) and post-cutoff (after 2023-06-01).
+**Training cutoff.** The cutoff date is 2023-06-01, the Boltz-training cutuoff [1]. Targets are split into pre-cutoff (on or before 2023-06-01) and post-cutoff (after 2023-06-01).
 
 ## Results
 
@@ -99,7 +107,9 @@ The large chains of about 775–1080 residues, which correspond to DDB1 in these
 | 9Q2D | glue | 0.926 | 0.935 | 0.930 |
 | 9Q2D | no glue | 0.903 | 0.915 | 0.902 |
 | 10DW | glue | 0.814 | 0.603 | 0.518 |
-| 10DW | no glue | 0.726 | 0.580 | 0.175
+| 10DW | no glue | 0.726 | 0.580 | 0.175 |
+
+The global ipTM includes the ligand chain, so it is not directly comparable between the with-glue and no-glue conditions
 
 ### 2. Pocket fit
 
@@ -225,6 +235,46 @@ Conservative residue study
 Only one seed used
 Constructs trimmed, effect of missing DDB1 not known.
 Small sample (n=10) 
+The ligand centroid distance ignores orientation
+
+## Reproduce
+
+conda env create -f environment.yml
+conda activate crbn
+
+## Repository Layout
+
+data/ – structure list and downloaded structures (raw files are not committed)
+inputs/ – Boltz input YAML files
+results/ – predictions, scores and tables
+src/ – analysis scripts
+NOTEBOOK.md – dated working notes, including corrections
+environment.yml – Python environment
+
+## Use of AI assistance
+
+I used an AI assistant help with debugging. The analysis decisions and interpretation are my own.
+
+References
+1. Riepenhausen L, Sarnow A-C, Robaa D, Sippl W. AI-Based Prediction of PROTAC- and Molecular Glue-Mediated Ternary Complexes: A Comparative Evaluation of AlphaFold 3 and Boltz-2. Archiv der Pharmazie (Weinheim), 2026, 359(3), e70225. doi:10.1002/ardp.70225
+2. Dunlop NW, Erazo F, Jalalypour F, Mercado R. Predicting PROTAC-mediated ternary complexes with AlphaFold3 and Boltz-1. Digital Discovery, 2025, 4(12), 3782. doi:10.1039/D5DD00300H
+3. Passaro S, Corso G, Wohlwend J, et al. Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction. bioRxiv, 2025.
+4. Abramson J, Adler J, Dunger J, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature, 2024, 630, 493–500. doi:10.1038/s41586-024-07487-w
+5. Fischer ES, Böhm K, Lydeard JR, et al. Structure of the DDB1–CRBN E3 ubiquitin ligase in complex with thalidomide. Nature, 2014, 512, 49–53. 
+6. Petzold G, Fischer ES, Thomä NH. Structural basis of lenalidomide-induced CK1α degradation by the CRL4CRBN ubiquitin ligase. Nature, 2016, 532, 127–130. doi:10.1038/nature16979
+7. Matyskiela ME, Lu G, Ito T, et al. A novel cereblon modulator recruits GSPT1 to the CRL4CRBN ubiquitin ligase. Nature, 2016, 535, 252–257. doi:10.1038/nature18611
+8. Sievers QL, Petzold G, Bunker RD, et al. Defining the human C2H2 zinc finger degrome targeted by thalidomide analogs through CRBN. Science, 2018, 362, eaat0572. 
+9. Cock PJA, Antao T, Chang JT, et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics, 2009, 25, 1422–1423.
+10. Berman HM, Westbrook J, Feng Z, et al. The Protein Data Bank. Nucleic Acids Research, 2000, 28, 235–242.
+11. Furihata H, Yamanaka S, Honda T, et al. Structural bases of IMiD selectivity that emerges by 5-hydroxythalidomide. Nature Communications, 2020, 11, 4578. doi:10.1038/s41467-020-18488-4 
+12. Wang ES, Verano AL, Nowak RP, et al. Acute pharmacological degradation of Helios destabilizes regulatory T cells. Nature Chemical Biology, 2021, 17, 711–717. doi:10.1038/s41589-021-00802-w
+13. Bonazzi S, d'Hennezel E, Beckwith REJ, et al. Discovery and characterization of a selective IKZF2 glue degrader for cancer immunotherapy. Cell Chemical Biology, 2023, 30, 235–247. doi:10.1016/j.chembiol.2023.02.005 
+14. Ting PY, Borikar S, Kerrigan JR, et al. A molecular glue degrader of the WIZ transcription factor for fetal hemoglobin induction. Science, 2024, 385, 91–99. doi:10.1126/science.adk6129 
+15. Baek K, Metivier RJ, Roy Burman SS, et al. Unveiling the hidden interactome of CRBN molecular glues. Nature Communications, 2025, 16, 6831. doi:10.1038/s41467-025-62099-w 
+16. Luchini G, Liu S, Powers HL, et al. Application of weighted interaction-fingerprints for rationalizing neosubstrate potency and selectivity of cereblon-based molecular glues. Journal of Medicinal Chemistry, 2025, 68, 20657–20674. doi:10.1021/acs.jmedchem.5c01919 
+17. Ojeda S, Wang M, Baek K, et al. Degron-independent recruitment of KAT2A expands the target space of CRBN molecular glues. Science, 2026, 393, 188–194. doi:10.1126/science.aef5391 
+
+
 
 
 
